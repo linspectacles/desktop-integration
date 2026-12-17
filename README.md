@@ -9,18 +9,18 @@ Current release: **0.0.4**
 Repository: <https://github.com/linspectacles/desktop-integration>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/desktop-integration.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/desktop-integration.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/desktop-integration.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/desktop-integration.png"
       alt="Desktop Integration screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What Desktop Integration is
+## Overview
 
-Desktop Integration answers a focused question: **how are applications registered with the desktop, and how do the current XDG configuration layers associate MIME types with those desktop entries?**
+Desktop Integration answers a focused question: **how are applications registered with the desktop, and how does the current XDG configuration associate MIME types with those desktop entries?**
 
 It is not an installed-package inventory and not an application launcher. Desktop-entry commands are displayed as registration evidence but never executed.
 
@@ -86,16 +86,16 @@ Desktop Integration never executes `Exec`, action commands, or `TryExec`; it doe
 
 ## Running from source
 
+The standalone launcher imports the `linspectacles_desktop_integration` package. If your extracted source folder has a different name (for example, `desktop-integration-main` after downloading from GitHub), rename it to `linspectacles_desktop_integration` first. Run the following commands from its parent directory:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install PyQt6
-python3 -m linspectacles_desktop_integration.standalone
+python3 linspectacles_desktop_integration/standalone.py
 ```
 
 No application is launched during inspection.
-
-No RPM installation instructions are included in this README.
 
 ## LinSpectacles Hub
 
@@ -112,20 +112,22 @@ System-installed applets are discovered by the Hub from its system applet store 
 ```text
 linspectacles_desktop_integration/
 ├── __init__.py
-├── standalone.py
-├── LICENSE
 ├── applet.json
+├── LICENSE
 ├── README.md
+├── standalone.py
 └── desktop_integration/
     ├── __init__.py
-    ├── applet.py
     ├── _support.py
+    ├── applet.py
     └── icon.png
 ```
 
 ## Configuration
 
-Desktop Integration persists implemented presentation state only; it does not persist/write desktop defaults or associations.
+Desktop Integration saves per-view hidden-column preferences and Metadata Details visibility and layout.
+
+It does not persist/write desktop defaults or associations.
 
 ## Scope
 
@@ -139,6 +141,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/desktop-integration>
 - Issues: <https://github.com/linspectacles/desktop-integration/issues>
 
